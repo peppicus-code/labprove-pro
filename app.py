@@ -39,7 +39,7 @@ giorni_trascorsi = (oggi - st.session_state["data_primo_accesso"]).days
 giorni_rimanenti = max(0, 15 - giorni_trascorsi)
 
 # ==========================================
-# 3. SIDEBAR: STATO LICENZA & DONAZIONE
+# 3. SIDEBAR: STATO LICENZA & CONTATTO DIRETTO
 # ==========================================
 with st.sidebar:
     st.title("🔬 LabProve Pro")
@@ -51,11 +51,10 @@ with st.sidebar:
         st.success(f"✅ Licenza a Vita Attiva\n({st.session_state['utente_licenza']})")
     else:
         st.warning(f"⏳ Prova Gratuita: **{giorni_rimanenti} giorni** rimasti")
-        with st.expander("🔓 Sblocca con Donazione", expanded=True):
+        with st.expander("🔓 Attiva Licenza a Vita", expanded=True):
             st.caption(
-                "Effettua una donazione libera su IBAN:\n"
-                "`IT17Y0760113500001030704694`\n\n"
-                "Invia la tua email a `unoditrecento@gmail.com` per ricevere la chiave."
+                "Per ricevere la chiave di attivazione permanente o richiedere personalizzazioni, "
+                "contattami via Email (`unoditrecento@gmail.com`) o WhatsApp (`340/8477157`)."
             )
             email_in = st.text_input("La tua Email / P.IVA:")
             key_in = st.text_input("Chiave di Sblocco (LAB-XXXX-XXXX-XXXX):")
